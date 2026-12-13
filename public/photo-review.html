@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyCook photo review</title>
+<style>
+body{font-family:sans-serif;background:#FAF6EE;color:#4A3728;margin:16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+button.card{border:4px solid transparent;background:#fff;padding:6px;cursor:pointer;font:inherit;border-radius:10px}
+button.card.bad{border-color:#C94A38;opacity:.55}
+img{width:100%;aspect-ratio:1;object-fit:cover}
+#bar{position:sticky;top:0;background:#FAF6EE;padding:10px 0}
+textarea{width:100%;height:60px}
+</style>
+</head>
+<body>
+<h1>Photo review</h1>
+<p>Click every photo you do not like. Then copy the line below and paste it over the HIDDEN_BY_HAND line in <code>lib/hidden-photos.js</code>. Restart the app.</p>
+<div id="bar"><textarea id="out" readonly aria-label="Line to copy"></textarea></div>
+<div id="grid">Loading...</div>
+<script type="module">
+const { recipes } = await (await fetch("/api/recipes")).json();
+const { HIDDEN } = await (await fetch("/api/hidden-photos")).json();
+const marked = new Set(HIDDEN);
+const out = document.getElementById("out");
+const grid = document.getElementById("grid");
+const show = () => { out.value = `export const HIDDEN_BY_HAND = ${JSON.stringify([...marked])};`; };
+grid.textContent = "";
+for (const r of recipes.filter((x) => x.sourceId)) {
+  const card = document.createElement("button");
+  card.className = "card";
+  const img = document.createElement("img");
+  img.src = r.imageUrl; img.loading = "lazy"; img.alt = r.title;
+  card.append(img, r.title);
+  card.onclick = () => {
+    card.classList.toggle("bad");
+    marked.has(r.sourceId) ? marked.delete(r.sourceId) : marked.add(r.sourceId);
+    show();
+  };
+  grid.append(card);
+}
+show();
+</script>
+</body>
+</html>

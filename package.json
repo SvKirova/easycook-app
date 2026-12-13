@@ -1,0 +1,22 @@
+{
+  "name": "easycook-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EasyCook: friendly recipe, meal planner and shopping list web app ready for Vercel + Postgres",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "check-photos": "node scripts/check-photos.js",
+    "import:recipes": "node scripts/import-recipes.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
