@@ -1,7 +1,4 @@
 .vercel
 data/easycook-db.json
 node_modules/
-.env
-
-.vercel
 .env*
