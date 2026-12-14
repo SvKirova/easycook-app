@@ -289,7 +289,7 @@ button {
 
 .auth-switch-text {
   margin-top: 20px;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   color: var(--brown-muted);
 }
 
@@ -2023,11 +2023,3 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .preference-check-grid.one-col { grid-template-columns: 1fr; }
 
 .back-link { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; min-height: 44px; font-size: 1.05rem; font-weight: 600; }
-
-
-/* Larger Sign in / Create account submit button */
-.auth-card .btn-primary {
-  font-size: 1.2rem;
-  padding: 20px 24px;
-  min-height: 64px;
-}
