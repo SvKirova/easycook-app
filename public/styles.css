@@ -288,15 +288,17 @@ button {
 }
 
 .auth-switch-text {
-  margin-top: 16px;
-  font-size: 0.88rem;
+  margin-top: 20px;
+  font-size: 1.1rem;
   color: var(--brown-muted);
 }
 
 .auth-switch-text button {
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1.15rem;
   color: var(--brown-dark);
   text-decoration: underline;
+  padding: 8px 6px;
 }
 
 .auth-switch-text.green button {
@@ -1143,15 +1145,22 @@ button {
 .logout-btn {
   width: 100%;
   margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 14px;
+  padding: 20px 20px;
+  min-height: 64px;
+  border-radius: 16px;
   border: 1px solid #ECCAC4;
   background: #FDF7F6;
   color: var(--danger);
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.logout-btn svg {
+  width: 26px;
+  height: 26px;
 }
 
 /* Empty State */
@@ -2014,3 +2023,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .preference-check-grid.one-col { grid-template-columns: 1fr; }
 
 .back-link { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; min-height: 44px; font-size: 1.05rem; font-weight: 600; }
+
+
+/* Larger Sign in / Create account submit button */
+.auth-card .btn-primary {
+  font-size: 1.2rem;
+  padding: 20px 24px;
+  min-height: 64px;
+}

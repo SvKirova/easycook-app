@@ -2037,8 +2037,6 @@ function bindEvents() {
 
   const recipesSearch = document.getElementById("recipes-search-input");
   if (recipesSearch) {
-    recipesSearch.focus();
-    recipesSearch.setSelectionRange(recipesSearch.value.length, recipesSearch.value.length);
     recipesSearch.oninput = (e) => {
       state.searchQuery = e.target.value;
       render();
@@ -2398,6 +2396,8 @@ function bindEvents() {
   }
 }
 
+let lastRenderedScreen = null;
+
 function render() {
   const app = document.getElementById("app");
   if (!app) return;
@@ -2448,9 +2448,31 @@ function render() {
       html = renderHome();
   }
 
+  // Remember scroll position and whether the user is typing in the search box,
+  // because replacing innerHTML would otherwise reset both.
+  const prevScrollY = window.scrollY;
+  const sameScreen = lastRenderedScreen === state.screen;
+  const searchEl = document.activeElement;
+  const hadSearchFocus = Boolean(searchEl && searchEl.id === "recipes-search-input");
+  const selStart = hadSearchFocus ? searchEl.selectionStart : null;
+  const selEnd = hadSearchFocus ? searchEl.selectionEnd : null;
+
   app.innerHTML = html;
   bindEvents();
   syncHistory();
+
+  // Same screen re-render (favourite, filter, typing...): stay where you were.
+  if (sameScreen) window.scrollTo(0, prevScrollY);
+
+  // Only keep focus in the search box if it already had focus.
+  if (hadSearchFocus) {
+    const input = document.getElementById("recipes-search-input");
+    if (input) {
+      input.focus();
+      try { input.setSelectionRange(selStart, selEnd); } catch (e) {}
+    }
+  }
+  lastRenderedScreen = state.screen;
 }
 
 // ---------- BROWSER BACK AND FORWARD ----------
