@@ -289,13 +289,13 @@ button {
 
 .auth-switch-text {
   margin-top: 20px;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   color: var(--brown-muted);
 }
 
 .auth-switch-text button {
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.00rem;
   color: var(--brown-dark);
   text-decoration: underline;
   padding: 8px 6px;
@@ -1146,21 +1146,21 @@ button {
   width: 100%;
   margin-top: 14px;
   padding: 20px 20px;
-  min-height: 64px;
+  min-height: 25px;
   border-radius: 16px;
   border: 1px solid #ECCAC4;
   background: #FDF7F6;
   color: var(--danger);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .logout-btn svg {
-  width: 26px;
-  height: 26px;
+  width: 15px;
+  height: 15px;
 }
 
 /* Empty State */
@@ -2023,3 +2023,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .preference-check-grid.one-col { grid-template-columns: 1fr; }
 
 .back-link { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; min-height: 44px; font-size: 1.05rem; font-weight: 600; }
+
+/* Disable pinch-to-zoom; scrolling still works */
+html, body {
+  touch-action: pan-x pan-y;
+}
